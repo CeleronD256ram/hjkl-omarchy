@@ -1,27 +1,31 @@
 # Dotfiles - Hyprland (Omarchy/Arch Linux)
 
-Minhas configurações personalizadas do Hyprland no Arch Linux usando a distro Omarchy.
+My custom Hyprland configurations on Arch Linux using the Omarchy distro.
 
-## 🛠️ O que tem aqui?
-- **Hyprland**: Configurações modulares em `~/.config/hypr`.
-- **Atalhos**: Navegação estilo Vim (H, J, K, L) inspirada no COSMIC Desktop.
-- **Teclado**: Troca do Caps Lock com o Ctrl.
+## What's included?
 
-## 🚀 Como instalar
-Este repositório usa o [GNU Stow](https://www.gnu.org/software/stow/) para gerenciar os links simbólicos.
+- **Hyprland**: Modular configurations in `~/.config/hypr`.
 
-1. Instale o Stow: `sudo pacman -S stow`
-2. Clone o repositório em `~/dotfiles`:
-   ```bash
-   git clone <seu-repo-url> ~/dotfiles
-   ```
-3. Use o Stow para aplicar as configurações:
-   ```bash
-   cd ~/dotfiles
-   stow -t ~ hypr
-   ```
+- **Shortcuts**: *Vim* navigation style (H, J, K, L) inspired by the COSMIC Desktop.
 
-## 📦 Dependências
+- **Keyboard**: Caps Lock toggles with Ctrl.
+
+## How to install
+This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage symbolic links.
+
+1. Install Stow: `sudo pacman -S stow`
+
+2. Clone the repository to `~/dotfiles`:
+```bash
+git clone <your-repo-url> ~/dotfiles
+```
+3. Use Store to apply the settings:
+```bash
+cd ~/dotfiles
+store -t ~ hypr
+```
+
+## Dependencies
 - [Omarchy](https://github.com/omarchy/omarchy)
 - Hyprland
-- GNU Stow
+- GNU Storage
