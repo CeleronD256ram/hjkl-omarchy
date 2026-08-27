@@ -1,31 +1,61 @@
-# Dotfiles - Hyprland (Omarchy/Arch Linux)
+# Dotfiles - Hyprland (Omarchy v4 / Arch Linux)
 
-My custom Hyprland configurations on Arch Linux using the Omarchy distro.
+My personal Hyprland customizations for [Omarchy](https://omarchy.org/) v4
+(Hyprland with Lua-based configs).
 
-## What's included?
+## What's included
 
-- **Hyprland**: Modular configurations in `~/.config/hypr`.
+- **Vim-style navigation** (like COSMIC): `Super + H/J/K/L` to move focus,
+  `Super + Shift + H/J/K/L` to swap windows.
+  - Relocated defaults so nothing is lost: `Super + Ctrl + J` toggles the
+    split, `Super + Alt + L` toggles the workspace layout, `Super + Shift + K`
+    shows the keybindings menu.
+- **Keyboard**: layouts `us,br` (switch with **Left Alt + Right Alt**) and
+  Caps Lock swapped with Ctrl.
 
-- **Shortcuts**: *Vim* navigation style (H, J, K, L) inspired by the COSMIC Desktop.
+Only the files that differ from Omarchy's defaults are shipped
+(`hypr/.config/hypr/bindings.lua` and `hypr/.config/hypr/input.lua`), so they
+keep working across Omarchy updates.
 
-- **Keyboard**: Caps Lock toggles with Ctrl.
+## Requirements
 
-## How to install
-This repository uses [GNU Stow](https://www.gnu.org/software/stow/) to manage symbolic links.
+- A **clean Omarchy v4** install (the script expects `~/.config/hypr` to exist).
 
-1. Install Stow: `sudo pacman -S stow`
+## Install
 
-2. Clone the repository to `~/dotfiles`:
+The fastest way:
+
 ```bash
-git clone <your-repo-url> ~/dotfiles
+git clone https://github.com/CeleronD256ram/dotfiles- ~/dotfiles-
+~/dotfiles-/install.sh
 ```
-3. Use Store to apply the settings:
+
+The script backs up your current `bindings.lua` and `input.lua` (as `.bak.*`),
+copies the personalized ones, and reloads Hyprland.
+
+### Manual install (no script)
+
 ```bash
-cd ~/dotfiles
-store -t ~ hypr
+git clone https://github.com/CeleronD256ram/dotfiles- ~/dotfiles-
+cp ~/dotfiles-/hypr/.config/hypr/*.lua ~/.config/hypr/
+hyprctl reload
+```
+
+## Verify
+
+```bash
+hyprctl configerrors          # should print nothing (no errors)
+omarchy menu keybindings --print
+```
+
+## Uninstall (restore Omarchy defaults)
+
+```bash
+omarchy refresh config hypr/bindings.lua
+omarchy refresh config hypr/input.lua
 ```
 
 ## Dependencies
-- [Omarchy](https://github.com/omarchy/omarchy)
+
+- [Omarchy](https://omarchy.org/) v4 (Hyprland with Lua config support)
 - Hyprland
-- GNU Storage
