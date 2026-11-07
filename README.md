@@ -1,7 +1,18 @@
-# Dotfiles - Hyprland (Omarchy v4 / Arch Linux)
+# Dotfiles - Hyprland (Omarchy 4.5 / Arch Linux)
 
-My personal Hyprland customizations for [Omarchy](https://omarchy.org/) v4
+My personal Hyprland customizations for [Omarchy](https://omarchy.org/) 4.5
 (Hyprland with Lua-based configs).
+
+## Compatibility
+
+| Omarchy version | Status |
+| --- | --- |
+| 4.5 | Fully tested and working |
+
+These configurations were recently tested on Omarchy 4.5 and are working as
+expected with the current release. They are designed to override only the
+customized parts of Omarchy's default Hyprland configuration, which helps keep
+them compatible with future Omarchy updates.
 
 ## What's included
 
@@ -19,7 +30,8 @@ keep working across Omarchy updates.
 
 ## Requirements
 
-- A **clean Omarchy v4** install (the script expects `~/.config/hypr` to exist).
+- A **clean Omarchy 4.5** install (the script expects `~/.config/hypr` to
+  exist).
 
 ## Install
 
@@ -31,7 +43,8 @@ git clone https://github.com/CeleronD256ram/dotfiles- ~/dotfiles-
 ```
 
 The script backs up your current `bindings.lua` and `input.lua` (as `.bak.*`),
-copies the personalized ones, and reloads Hyprland.
+copies the personalized ones, and reloads Hyprland. The installer has been
+validated on Omarchy 4.5.
 
 ### Manual install (no script)
 
@@ -57,5 +70,5 @@ omarchy refresh config hypr/input.lua
 
 ## Dependencies
 
-- [Omarchy](https://omarchy.org/) v4 (Hyprland with Lua config support)
+- [Omarchy](https://omarchy.org/) 4.5 (Hyprland with Lua config support)
 - Hyprland
