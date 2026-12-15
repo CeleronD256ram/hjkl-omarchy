@@ -1,74 +1,33 @@
-# Dotfiles - Hyprland (Omarchy 4.5 / Arch Linux)
+# Vim-Style Keybindings for Omarchy
 
-My personal Hyprland customizations for [Omarchy](https://omarchy.org/) 4.5
-(Hyprland with Lua-based configs).
+This repository customizes Hyprland with Vim-style `H/J/K/L` navigation and
+swaps `Caps Lock` with `Ctrl`. The goal is to turn it into an official Omarchy
+plugin that is easy to install and maintain. **It is not a plugin yet**: the
+current installer replaces two Hyprland configuration files.
 
-## Compatibility
+## What it changes
 
-| Omarchy version | Status |
-| --- | --- |
-| 4.5 | Fully tested and working |
-
-These configurations were recently tested on Omarchy 4.5 and are working as
-expected with the current release. They are designed to override only the
-customized parts of Omarchy's default Hyprland configuration, which helps keep
-them compatible with future Omarchy updates.
-
-## What's included
-
-- **Vim-style navigation** (like COSMIC): `Super + H/J/K/L` to move focus,
-  `Super + Shift + H/J/K/L` to swap windows.
-  - Relocated defaults so nothing is lost: `Super + Ctrl + J` toggles the
-    split, `Super + Alt + L` toggles the workspace layout, `Super + Shift + K`
-    shows the keybindings menu.
-- **Keyboard**: layouts `us,br` (switch with **Left Alt + Right Alt**) and
-  Caps Lock swapped with Ctrl.
-
-Only the files that differ from Omarchy's defaults are shipped
-(`hypr/.config/hypr/bindings.lua` and `hypr/.config/hypr/input.lua`), so they
-keep working across Omarchy updates.
-
-## Requirements
-
-- A **clean Omarchy 4.5** install (the script expects `~/.config/hypr` to
-  exist).
+- `Super + H/J/K/L`: move focus between windows.
+- `Super + Shift + H/J/K/L`: move windows.
+- Swap `Caps Lock` and `Ctrl`.
+- Use the `us` and `br` keyboard layouts, toggled with `Left Alt + Right Alt`.
 
 ## Install
 
-The fastest way:
+Requires Omarchy v4, `~/.config/hypr`, and Lua-based Hyprland configuration.
 
 ```bash
-git clone https://github.com/CeleronD256ram/dotfiles- ~/dotfiles-
-~/dotfiles-/install.sh
+git clone https://github.com/CeleronD256ram/hjkl-omarchy.git
+cd hjkl-omarchy
+./install.sh
 ```
 
-The script backs up your current `bindings.lua` and `input.lua` (as `.bak.*`),
-copies the personalized ones, and reloads Hyprland. The installer has been
-validated on Omarchy 4.5.
+The installer backs up existing files, copies `bindings.lua` and `input.lua`
+to `~/.config/hypr`, and attempts to reload Hyprland.
 
-### Manual install (no script)
-
-```bash
-git clone https://github.com/CeleronD256ram/dotfiles- ~/dotfiles-
-cp ~/dotfiles-/hypr/.config/hypr/*.lua ~/.config/hypr/
-hyprctl reload
-```
-
-## Verify
-
-```bash
-hyprctl configerrors          # should print nothing (no errors)
-omarchy menu keybindings --print
-```
-
-## Uninstall (restore Omarchy defaults)
+To restore Omarchy's default files:
 
 ```bash
 omarchy refresh config hypr/bindings.lua
 omarchy refresh config hypr/input.lua
 ```
-
-## Dependencies
-
-- [Omarchy](https://omarchy.org/) 4.5 (Hyprland with Lua config support)
-- Hyprland
