@@ -10,7 +10,8 @@ current installer replaces two Hyprland configuration files.
 - `Super + H/J/K/L`: move focus between windows.
 - `Super + Shift + H/J/K/L`: move windows.
 - Swap `Caps Lock` and `Ctrl`.
-- Use the `us` and `br` keyboard layouts, toggled with `Left Alt + Right Alt`.
+- Switch between the `us` and `br` keyboard layouts with `Super + I`
+  (`Super + Shift + I` switches back).
 
 ## Install
 
